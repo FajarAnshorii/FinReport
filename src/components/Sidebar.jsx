@@ -5,7 +5,7 @@ import { navItems } from '../data/mockData'
 import { useSettings } from '../context/SettingsContext'
 
 export default function Sidebar({ currentPage, setCurrentPage }) {
-  const { closeSidebar } = useTheme()
+  const { sidebarOpen, closeSidebar } = useTheme()
   const { settings } = useSettings()
 
   const handleNav = (id) => {
@@ -32,11 +32,13 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
   return (
     <>
       {/* Mobile overlay */}
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 lg:hidden" onClick={closeSidebar} />
+      {sidebarOpen && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 lg:hidden" onClick={closeSidebar} />
+      )}
 
       {/* Sidebar */}
-      <aside className="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 z-50 flex flex-col shadow-xl
-        -translate-x-full lg:translate-x-0 transition-transform duration-300">
+      <aside className={`fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 z-50 flex flex-col shadow-xl
+        lg:translate-x-0 transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         
         {/* Logo */}
         <div className="flex items-center gap-3 px-6 py-5 border-b border-gray-100 dark:border-gray-800">
